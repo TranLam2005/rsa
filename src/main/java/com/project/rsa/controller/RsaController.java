@@ -2,6 +2,7 @@ package com.project.rsa.controller;
 
 import com.project.rsa.dto.response.RsaResult;
 import com.project.rsa.dto.response.SignatureResult;
+import com.project.rsa.dto.response.VerifyResult;
 import com.project.rsa.service.RsaService;
 import com.project.rsa.service.RsaSignatureService;
 import org.springframework.stereotype.Controller;
@@ -82,6 +83,54 @@ public class RsaController {
             model.addAttribute("error", ex.getMessage());
         }
 
-        return "sign";
+        return "pages/sign";
+    }
+
+    @GetMapping("/verify")
+    public String verifyPage() {
+        return "pages/verify";
+    }
+
+    @PostMapping("/verify-signature")
+    public String verifySignature(
+            @RequestParam("plainText") String plainText,
+            @RequestParam("signature") String signature,
+            @RequestParam("e") int e,
+            @RequestParam("n") int n,
+            Model model
+    ) {
+        try {
+            VerifyResult result = rsaSignatureService.verifySignature(
+                    plainText,
+                    signature,
+                    e,
+                    n
+            );
+
+            model.addAttribute("plainText", plainText);
+            model.addAttribute("signature", signature);
+            model.addAttribute("e", e);
+            model.addAttribute("n", n);
+
+            model.addAttribute("hashValue", result.getHashHex());
+            model.addAttribute("hashNumber", result.getHashNumber());
+            model.addAttribute("verifiedHash", result.getVerifiedHash());
+            model.addAttribute("valid", result.isValid());
+
+            if (result.isValid()) {
+                model.addAttribute("message", "Chữ ký hợp lệ!");
+            } else {
+                model.addAttribute("error", "Chữ ký không hợp lệ!");
+            }
+
+        } catch (Exception ex) {
+            model.addAttribute("plainText", plainText);
+            model.addAttribute("signature", signature);
+            model.addAttribute("e", e);
+            model.addAttribute("n", n);
+            model.addAttribute("error", ex.getMessage());
+        }
+
+        return "pages/verify";
     }
 }

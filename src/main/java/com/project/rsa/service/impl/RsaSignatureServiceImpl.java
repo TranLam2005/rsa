@@ -1,6 +1,7 @@
 package com.project.rsa.service.impl;
 
 import com.project.rsa.dto.response.SignatureResult;
+import com.project.rsa.dto.response.VerifyResult;
 import com.project.rsa.service.RsaService;
 import com.project.rsa.service.RsaSignatureService;
 import org.springframework.stereotype.Service;
@@ -30,9 +31,9 @@ public class RsaSignatureServiceImpl implements RsaSignatureService {
     }
 
     @Override
-    public boolean verifySignature(String plainText, String signatureText, int e, int n) {
+    public VerifyResult verifySignature(String plainText, String signatureText, int e, int n) {
         if (plainText == null || plainText.trim().isEmpty()) {
-            throw new IllegalArgumentException("Văn bản xác nhận không được để trống.");
+            throw new IllegalArgumentException("Văn bản cần xác nhận không được để trống.");
         }
 
         if (signatureText == null || signatureText.trim().isEmpty()) {
@@ -54,7 +55,14 @@ public class RsaSignatureServiceImpl implements RsaSignatureService {
         BigInteger signature = new BigInteger(signatureText.trim());
         BigInteger verifiedHash = signature.modPow(eBig, nBig);
 
-        return reducedHash.equals(verifiedHash);
+        boolean valid = reducedHash.equals(verifiedHash);
+
+        return new VerifyResult(
+                hashHex,
+                reducedHash.toString(),
+                verifiedHash.toString(),
+                valid
+        );
     }
 
     @Override
