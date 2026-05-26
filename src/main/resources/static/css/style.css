@@ -1,0 +1,264 @@
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background: #d8e7e7;
+}
+
+.main-window {
+    width: 1100px;
+    min-height: 680px;
+    margin: 20px auto;
+    background: #d2e2e2;
+    border: 2px solid #c0d0d0;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+}
+
+.tabs {
+    display: flex;
+    background: #e8eeee;
+    border-bottom: 1px solid #b8c8c8;
+}
+
+.tab {
+    padding: 10px 24px;
+    border: none;
+    border-right: 1px solid #c4c4c4;
+    background: #f4f4f4;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: white;
+}
+
+.section {
+    margin: 25px 50px;
+    border: 2px solid #dceaea;
+    padding: 20px 30px;
+}
+
+.prime-section {
+    position: relative;
+}
+
+.prime-section h3,
+.result-section h3 {
+    margin-top: -5px;
+    font-size: 20px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    margin: 22px 0;
+}
+
+.input-row label {
+    width: 60px;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.input-row input {
+    width: 260px;
+    height: 45px;
+    font-size: 24px;
+    padding-left: 10px;
+    border: 2px solid #aebebe;
+    background: #e4eeee;
+}
+
+.required {
+    color: #d86a7a;
+    font-size: 22px;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.note {
+    position: absolute;
+    top: 20px;
+    right: 80px;
+    color: #d86a7a;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.result-section {
+    min-height: 310px;
+}
+
+.key-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 70px;
+}
+
+.key-box {
+    flex: 1;
+    border: 2px solid #dceaea;
+    padding: 20px;
+    min-height: 210px;
+}
+
+.key-box h3 {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.key-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.key-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.key-item label {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.key-item input {
+    width: 140px;
+    height: 55px;
+    font-size: 24px;
+    padding-left: 10px;
+    border: 2px solid #9eb0b0;
+    background: #e4eeee;
+}
+
+.phi-box {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.error {
+    margin-top: 20px;
+    color: red;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 60px;
+}
+
+.buttons button {
+    width: 150px;
+    height: 55px;
+    font-size: 22px;
+    font-weight: bold;
+    background: #9edcff;
+    border: 2px solid #7aa9c8;
+    cursor: pointer;
+}
+
+.buttons button:hover {
+    background: #7fcfff;
+}
+
+.tab-link {
+    padding: 10px 24px;
+    border-right: 1px solid #c4c4c4;
+    background: #f4f4f4;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+}
+
+.tab-link.active {
+    background: white;
+}
+
+.sign-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 25px 40px;
+}
+
+.sign-row {
+    display: flex;
+    align-items: center;
+    margin: 25px 40px;
+}
+
+.sign-row label {
+    width: 180px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.sign-row textarea {
+    width: 820px;
+    height: 230px;
+    font-size: 22px;
+    font-family: "Times New Roman", serif;
+    padding: 10px;
+    resize: none;
+    border: 2px solid #9eb0b0;
+    background: #e4eeee;
+}
+
+.small-input {
+    width: 140px;
+    height: 38px;
+    font-size: 20px;
+    margin-right: 30px;
+    border: 2px solid #9eb0b0;
+    background: #e4eeee;
+}
+
+.long-input {
+    width: 820px;
+    height: 55px;
+    font-size: 20px;
+    padding-left: 10px;
+    border: 2px solid #9eb0b0;
+    background: #e4eeee;
+}
+
+.sign-required {
+    margin-left: 10px;
+}
+
+.success {
+    margin-left: 220px;
+    color: green;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.sign-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.sign-buttons button {
+    width: 150px;
+    height: 55px;
+    font-size: 21px;
+    font-weight: bold;
+    background: #9edcff;
+    border: 2px solid #7aa9c8;
+    cursor: pointer;
+}
+
+.sign-buttons button:hover {
+    background: #7fcfff;
+}

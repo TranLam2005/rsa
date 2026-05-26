@@ -1,0 +1,11 @@
+package com.project.rsa.service;
+
+import com.project.rsa.dto.response.SignatureResult;
+
+public interface RsaSignatureService {
+    String sha256 (String text);
+
+    boolean verifySignature(String plainText, String signature, int e, int n);
+
+    SignatureResult signText(String plainText, int d, int n);
+}
