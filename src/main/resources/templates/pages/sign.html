@@ -9,12 +9,7 @@
 
 <div class="main-window">
 
-    <div class="tabs">
-        <a class="tab-link" th:href="@{/}">Tạo khóa</a>
-        <a class="tab-link active" th:href="@{/sign}">Ký văn bản</a>
-        <a class="tab-link" href="#">Xác nhận chữ ký</a>
-        <a class="tab-link" href="#">Hướng dẫn</a>
-    </div>
+    <div th:replace="~{fragments/header :: mainHeader('verify')}"></div>
 
     <form th:action="@{/sign-text}" method="post">
 

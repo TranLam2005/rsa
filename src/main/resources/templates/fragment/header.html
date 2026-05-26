@@ -1,10 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <body>
+
+<div th:fragment="mainHeader(activeTab)" class="tabs">
+    <a th:href="@{/}"
+       class="tab-link"
+       th:classappend="${activeTab == 'key'} ? ' active' : ''">
+        Tạo khóa
+    </a>
+
+    <a th:href="@{/sign}"
+       class="tab-link"
+       th:classappend="${activeTab == 'sign'} ? ' active' : ''">
+        Ký văn bản
+    </a>
+
+    <a th:href="@{/verify}"
+       class="tab-link"
+       th:classappend="${activeTab == 'verify'} ? ' active' : ''">
+        Xác nhận chữ ký
+    </a>
+
+    <a th:href="@{/guide}"
+       class="tab-link"
+       th:classappend="${activeTab == 'guide'} ? ' active' : ''">
+        Hướng dẫn
+    </a>
+</div>
 
 </body>
 </html>

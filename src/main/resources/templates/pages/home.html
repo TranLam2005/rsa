@@ -1,31 +1,92 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RSA - Tạo khóa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 <body>
 
-<div th:fragment="mainHeader(activeTab)" class="tabs">
-    <a th:href="@{/}"
-       class="tab-link"
-       th:classappend="${activeTab == 'key'} ? ' active' : ''">
-        Tạo khóa
-    </a>
+<div class="main-window">
 
-    <a th:href="@{/sign}"
-       class="tab-link"
-       th:classappend="${activeTab == 'sign'} ? ' active' : ''">
-        Ký văn bản
-    </a>
+    <div th:replace="~{fragments/header :: mainHeader('key')}"></div>
 
-    <a th:href="@{/verify}"
-       class="tab-link"
-       th:classappend="${activeTab == 'verify'} ? ' active' : ''">
-        Xác nhận chữ ký
-    </a>
+    <form th:action="@{/generate-key}" method="post">
 
-    <a th:href="@{/guide}"
-       class="tab-link"
-       th:classappend="${activeTab == 'guide'} ? ' active' : ''">
-        Hướng dẫn
-    </a>
+        <div class="section prime-section">
+            <h3>Chọn số nguyên tố</h3>
+
+            <div class="input-row">
+                <label>P</label>
+                <input type="number" name="p" th:value="${p}" required>
+                <span class="required">(*)</span>
+            </div>
+
+            <div class="input-row">
+                <label>Q</label>
+                <input type="number" name="q" th:value="${q}" required>
+                <span class="required">(*)</span>
+            </div>
+
+            <p class="note">(*) : Không được để trống</p>
+        </div>
+
+        <div class="section result-section">
+            <h3>Tính các giá trị</h3>
+
+            <div class="key-container">
+
+                <div class="key-box">
+                    <h3>Khóa công khai</h3>
+
+                    <div class="key-content">
+                        <div class="key-item">
+                            <label>E</label>
+                            <input type="text" th:value="${e}" readonly>
+                        </div>
+
+                        <div class="key-item">
+                            <label>N</label>
+                            <input type="text" th:value="${n}" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-box">
+                    <h3>Khóa bí mật</h3>
+
+                    <div class="key-content">
+                        <div class="key-item">
+                            <label>D</label>
+                            <input type="text" th:value="${d}" readonly>
+                        </div>
+
+                        <div class="key-item">
+                            <label>N</label>
+                            <input type="text" th:value="${n}" readonly>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="phi-box" th:if="${phi != null}">
+                φ(N) = <span th:text="${phi}"></span>
+            </div>
+
+            <div class="error" th:if="${error != null}">
+                <span th:text="${error}"></span>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Tạo khóa</button>
+            <button type="button" onclick="window.location.href='/'">Clear</button>
+            <button type="button" onclick="window.close()">Thoát</button>
+        </div>
+
+    </form>
+
 </div>
 
 </body>
